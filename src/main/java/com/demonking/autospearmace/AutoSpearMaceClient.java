@@ -31,7 +31,7 @@ public class AutoSpearMaceClient implements ClientModInitializer {
                 }
 
                 if (entity instanceof Player target
-                    && player.getMainHandItem().getItem() instanceof net.minecraft.world.item.SwordItem) {
+                    && player.getMainHandItem().getItem() instanceof net.minecraft.world.item.SwordItem
                     StatusHud.lockTarget(target);
                 }
 
