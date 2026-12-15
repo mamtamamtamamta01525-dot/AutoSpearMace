@@ -1,0 +1,21 @@
+
+{
+  "schemaVersion": 1,
+  "id": "auto_spearmace",
+  "version": "0.20.1",
+  "name": "Auto SpearMace",
+  "description": "A PvP HUD and status mod made by Demonking.",
+  "authors": ["Demonking"],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.demonking.autospearmace.AutoSpearMaceClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
