@@ -1,3 +1,4 @@
+
 package com.demonking.autospearmace;
 
 import net.fabricmc.api.ClientModInitializer;
@@ -26,12 +27,12 @@ public class AutoSpearMaceClient implements ClientModInitializer {
 
         AttackEntityCallback.EVENT.register(
             (player, world, hand, entity, hitResult) -> {
+
                 if (!world.isClientSide() || !enabled) {
                     return InteractionResult.PASS;
                 }
 
-                if (entity instanceof Player target
-                    && player.getMainHandItem().getItem() instanceof net.minecraft.world.item.SwordItem
+                if (entity instanceof Player target) {
                     StatusHud.lockTarget(target);
                 }
 
@@ -51,7 +52,8 @@ public class AutoSpearMaceClient implements ClientModInitializer {
                                     Component.literal("Auto SpearMace ON")
                                 );
                                 return 1;
-                            }))
+                            })
+                        )
                         .then(ClientCommandManager.literal("off")
                             .executes(context -> {
                                 enabled = false;
@@ -60,7 +62,8 @@ public class AutoSpearMaceClient implements ClientModInitializer {
                                     Component.literal("Auto SpearMace OFF")
                                 );
                                 return 1;
-                            }))
+                            })
+                        )
                         .then(ClientCommandManager.literal("clear")
                             .executes(context -> {
                                 StatusHud.clearTarget();
@@ -68,10 +71,10 @@ public class AutoSpearMaceClient implements ClientModInitializer {
                                     Component.literal("Target cleared")
                                 );
                                 return 1;
-                            }))
+                            })
+                        )
                 );
             }
         );
     }
 }
-
